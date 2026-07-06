@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Zayed Chartered Accountants | Workshop Portal</title>
+    
+    <!-- Tailwind CSS with ZCAA Green Config -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#3BB54A',
+                        'brand-dark': '#2e963b',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- SheetJS for Excel Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <!-- 🌐 EmailJS Library for Live Automatic Emails -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        // ✅ YOUR LIVE PUBLIC KEY LINKED SUCCESSFULLY
+        emailjs.init("MXXoNfVvsSlUyYpac"); 
+    </script>
+
+    <style>
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        html { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+        button, label, a { touch-action: manipulation; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #F4F6F8; }
+        ::-webkit-scrollbar-thumb { background: #3BB54A; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-[#F4F6F8] text-gray-800 min-h-screen flex flex-col antialiased">
+
+    <!-- ================= HEADER & NAVBAR ================= -->
+    <header class="bg-black text-white sticky top-0 z-50 shadow-md border-b border-neutral-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="showPage('registration')">
+                    <div class="w-11 h-11 rounded-xl bg-white flex items-center justify-center font-black text-brand text-xl shadow-inner">Z</div>
+                    <div>
+                        <span class="text-lg sm:text-xl font-black tracking-tight text-white flex items-center gap-1.5">
+                            Zayed <span class="text-brand text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-neutral-900 border border-neutral-800 hidden sm:inline">Chartered Accountants</span>
+                        </span>
+                        <p class="text-[9px] tracking-wider text-neutral-400 uppercase font-semibold">One of the UAE's only ICV certifying bodies</p>
+                    </div>
+                </div>
+                <nav class="flex items-center space-x-1 sm:space-x-4 text-xs sm:text-sm font-medium">
+                    <button onclick="showPage('registration')" class="px-2.5 py-2 rounded-lg hover:text-brand transition">Register</button>
+                    <button onclick="showPage('contact')" class="px-2.5 py-2 rounded-lg hover:text-brand transition">Contact</button>
+                    <button onclick="openAdminModal()" class="bg-brand hover:bg-brand-dark text-white px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl font-bold flex items-center gap-1.5 transition shadow-lg text-xs">
+                        <i class="fa-solid fa-lock text-[10px]"></i><span>Admin Gate</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= MAIN CONTAINER ================= -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ***************** PAGE 1: REGISTRATION FORM ***************** -->
+        <section id="registration-page" class="page-section grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2 space-y-6">
+                <div class="bg-white rounded-2xl shadow-xl p-6 sm:p-8 border border-gray-100">
+                    <div class="border-b border-gray-100 pb-5 mb-6 flex items-center justify-between">
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Capacity Building Workshop</h2>
+                            <p class="text-xs text-gray-500 mt-1">Audit, Assurance & Financial Advisory Service Provider</p>
+                        </div>
+                        <span class="h-8 w-8 rounded-full bg-emerald-50 text-brand flex items-center justify-center font-bold text-sm shrink-0">01</span>
+                    </div>
+
+                    <form id="regForm" onsubmit="handleRegistration(event)" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">First Name *</label>
+                                <input type="text" id="firstName" required placeholder="Sultan" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl font-medium focus:outline-none focus:border-brand text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Last Name *</label>
+                                <input type="text" id="lastName" required placeholder="Al Neyadi" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl font-medium focus:outline-none focus:border-brand text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Email Address *</label>
+                            <div class="relative">
+                                <input type="email" id="email" required oninput="evaluatePricing()" placeholder="name@domain.com" class="w-full pl-4 pr-10 py-3 bg-gray-50 border border-gray-200 rounded-xl font-medium focus:outline-none focus:border-brand text-sm">
+                                <i class="fa-solid fa-envelope absolute right-3.5 top-3.5 text-gray-400"></i>
+                            </div>
+                            <p class="text-[11px] text-gray-400 mt-1 italic">💡 HCT student emails starting with <strong class="text-brand font-semibold">H00</strong> receive immediate 100% sponsor waiver for the first 10 seats.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 items-start">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Phone Number *</label>
+                                <input type="tel" id="phone" required placeholder="+971 50 123 4567" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl font-medium focus:outline-none focus:border-brand text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Gender *</label>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <label class="relative block cursor-pointer select-none">
+                                        <input type="radio" name="gender" value="Male" class="peer hidden" checked>
+                                        <div class="px-3 py-3 rounded-xl border border-gray-200 bg-gray-50 text-gray-600 text-center font-bold text-xs peer-checked:bg-brand peer-checked:text-white transition-all flex items-center justify-center gap-1.5">
+                                            <i class="fa-solid fa-mars text-xs"></i><span>Male</span>
+                                        </div>
+                                    </label>
+                                    <label class="relative block cursor-pointer select-none">
+                                        <input type="radio" name="gender" value="Female" class="peer hidden">
+                                        <div class="px-3 py-3 rounded-xl border border-gray-200 bg-gray-50 text-gray-600 text-center font-bold text-xs peer-checked:bg-brand peer-checked:text-white transition-all flex items-center justify-center gap-1.5">
+                                            <i class="fa-solid fa-venus text-xs"></i><span>Female</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 p-6 rounded-2xl bg-neutral-900 text-white shadow-lg">
+                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                                <div>
+                                    <span class="text-[10px] uppercase tracking-widest text-neutral-400 font-bold block">Required Gateway Total</span>
+                                    <h4 id="statement-title" class="text-sm font-bold text-white mt-0.5">Corporate Standard Admission</h4>
+                                </div>
+                                <div class="bg-black/50 border border-neutral-800 px-4 py-2.5 rounded-xl text-right">
+                                    <span id="summary-price" class="text-2xl font-black text-brand tracking-tight">AED 3,000</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full mt-4 bg-brand hover:bg-brand-dark text-white font-extrabold py-4 px-6 rounded-xl shadow-xl transition-all text-sm tracking-wide flex items-center justify-center gap-2">
+                            <span id="btn-text">Submit Registration Request</span>
+                            <i class="fa-solid fa-arrow-right-long"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Sidebar Logistics -->
+            <div class="space-y-6">
+                <div class="bg-white rounded-2xl shadow-xl p-6 border border-gray-100">
+                    <h3 class="text-xs uppercase font-extrabold tracking-wider text-gray-400 mb-4 flex items-center gap-2">Seats Dashboard</h3>
+                    <div class="space-y-3">
+                        <div class="p-3.5 rounded-xl bg-gray-50 border border-gray-100 flex items-center justify-between">
+                            <div><span class="block font-extrabold text-gray-900 text-lg" id="widget-public">30</span><span class="text-[10px] font-semibold text-gray-500 uppercase">Corporate Seats Left</span></div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-emerald-50/50 border border-emerald-100 flex items-center justify-between">
+                            <div><span class="block font-extrabold text-brand text-lg" id="widget-hct">10</span><span class="text-[10px] font-semibold text-emerald-800 uppercase">HCT Free Allocation Left</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-neutral-900 to-black text-white rounded-2xl shadow-xl p-6 space-y-4">
+                    <h3 class="text-xs uppercase font-extrabold tracking-widest text-brand border-b border-neutral-800 pb-2">Workshop Logistics</h3>
+                    <div class="space-y-3 text-xs">
+                        <div class="flex items-center gap-2.5"><i class="fa-solid fa-user-tie text-brand w-4"></i><div><p class="font-bold">Presenter</p><p class="text-neutral-400">The CEO Zayed Himself</p></div></div>
+                        <div class="flex items-center gap-2.5"><i class="fa-solid fa-clock text-brand w-4"></i><div><p class="font-bold">Timing Matrix</p><p class="text-neutral-400">10:00 AM – 3:00 PM</p></div></div>
+                        <div class="flex items-center gap-2.5"><i class="fa-solid fa-location-dot text-brand w-4"></i><div><p class="font-bold">Venue Location</p><p class="text-neutral-400">Jumeirah Saadiyat, Abu Dhabi</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ***************** PAGE 2: SUCCESS & CONFIRMATION ***************** -->
+        <section id="confirmation-page" class="page-section hidden max-w-xl mx-auto">
+            <div class="bg-white rounded-3xl shadow-2xl p-6 sm:p-8 space-y-6 border border-gray-100">
+                <div class="text-center space-y-2">
+                    <div id="conf-icon" class="w-14 h-14 bg-emerald-50 text-brand rounded-full flex items-center justify-center mx-auto text-xl">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <h2 id="conf-title" class="text-xl font-black text-gray-900">Registration Submitted!</h2>
+                    <p id="conf-description" class="text-xs text-gray-500">Our team will contact you shortly to complete the payment process.</p>
+                </div>
+
+                <div class="bg-gray-50 p-5 rounded-xl text-xs space-y-3 border border-gray-100 font-medium">
+                    <div class="text-brand font-bold border-b pb-2 text-center uppercase tracking-wider">Registration Order Details</div>
+                    <div class="flex justify-between"><span>Participant Name:</span><span id="conf-name" class="font-bold text-gray-900"></span></div>
+                    <div class="flex justify-between"><span>Digital ID:</span><span id="conf-id" class="font-mono font-bold text-brand"></span></div>
+                    <div class="flex justify-between"><span>Email Address:</span><span id="conf-email" class="text-gray-700"></span></div>
+                    <div class="flex justify-between"><span>Seat Bracket:</span><span id="conf-status" class="font-bold"></span></div>
+                    <div class="flex justify-between"><span>Status:</span><span id="conf-pay-state" class="font-bold uppercase"></span></div>
+                    <div class="border-t pt-2 mt-2 text-center text-gray-500 text-[11px]">
+                        📍 <strong>Workshop Schedule:</strong> 10:00 AM – 3:00 PM | Jumeirah Saadiyat, Abu Dhabi
+                    </div>
+                </div>
+
+                <button onclick="showPage('registration')" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-600 font-bold py-3 rounded-xl transition text-xs">
+                    Return to Portal Mainpage
+                </button>
+            </div>
+        </section>
+
+        <!-- ***************** PAGE 3: CONTACT US ***************** -->
+        <section id="contact-page" class="page-section hidden grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-gray-100 space-y-4">
+                <h2 class="text-xl font-black text-gray-900">Corporate Headquarters</h2>
+                <div class="space-y-3 text-xs text-gray-600 font-medium">
+                    <p><i class="fa-solid fa-map-location text-brand mr-2"></i> Abu Dhabi, Lamar Tower, Office 1102</p>
+                    <p><i class="fa-solid fa-phone text-brand mr-2"></i> +971 2 666 6828</p>
+                    <p><i class="fa-solid fa-envelope text-brand mr-2"></i> info@zcaa.ae</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ***************** PAGE 4: ADMIN DESK ***************** -->
+        <section id="admin-page" class="page-section hidden space-y-6">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-5 rounded-2xl border">
+                <div>
+                    <h2 class="text-lg font-black text-gray-900 tracking-tight flex items-center gap-2"><i class="fa-solid fa-shield-halved text-brand"></i> Secure Database Registry</h2>
+                    <p class="text-xs text-gray-500 mt-0.5">Welcome back, <span class="font-bold text-gray-700">amna mohammed</span></p>
+                </div>
+                <button onclick="logoutAdmin()" class="bg-red-50 text-red-600 border border-red-200 px-3.5 py-1.5 rounded-xl text-xs font-bold hover:bg-red-100 transition">Secure Log Out</button>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white p-4 rounded-xl border"><span class="text-[9px] font-extrabold text-gray-400 uppercase block">Total Requests</span><h3 class="text-xl font-black text-gray-900" id="admin-tot-reg">0</h3></div>
+                <div class="bg-white p-4 rounded-xl border"><span class="text-[9px] font-extrabold text-gray-400 uppercase block">Confirmed Paid / Free</span><h3 class="text-xl font-black text-emerald-600" id="admin-paid-count">0</h3></div>
+                <div class="bg-white p-4 rounded-xl border"><span class="text-[9px] font-extrabold text-gray-400 uppercase block">Awaiting Contact</span><h3 class="text-xl font-black text-amber-600" id="admin-pending-count">0</h3></div>
+                <div class="bg-white p-4 rounded-xl border"><span class="text-[9px] font-extrabold text-gray-400 uppercase block">HCT Free Used</span><h3 class="text-xl font-black text-purple-600" id="admin-hct-used">0</h3></div>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl border flex flex-col sm:flex-row gap-4 justify-between items-center">
+                <input type="text" id="adminSearch" oninput="renderAdminTable()" placeholder="Filter fields..." class="w-full sm:w-64 p-2.5 bg-gray-50 border rounded-xl text-xs focus:outline-none">
+                <button onclick="exportToExcel()" class="bg-brand text-white text-xs px-3 py-2.5 rounded-xl font-bold flex items-center gap-1.5"><i class="fa-solid fa-file-excel"></i> Export Matrix</button>
+            </div>
+
+            <div class="bg-white rounded-xl border overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs whitespace-nowrap">
+                        <thead class="bg-gray-50 border-b text-gray-500 font-bold uppercase">
+                            <tr>
+                                <th class="px-5 py-3">ID</th>
+                                <th class="px-5 py-3">Participant Name</th>
+                                <th class="px-5 py-3">Email Address</th>
+                                <th class="px-5 py-3">Phone Matrix</th>
+                                <th class="px-5 py-3">Bracket</th>
+                                <th class="px-5 py-3">Status</th>
+                                <th class="px-5 py-3 text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminTableBody" class="divide-y divide-gray-100 font-medium text-gray-700"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= ADMIN GATEWAY DIALOG AUTH ================= -->
+    <div id="auth-modal" class="hidden fixed inset-0 bg-black/60 z-[100] flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl p-6 max-w-sm w-full space-y-4">
+            <div class="text-center">
+                <i class="fa-solid fa-vault text-brand text-2xl mb-1"></i>
+                <h3 class="text-sm font-extrabold text-gray-900">Admin Authentication</h3>
+            </div>
+            <div class="space-y-3 text-xs">
+                <div><label class="block text-[10px] font-bold uppercase text-gray-500 mb-1">User Identity *</label><input type="text" id="auth-username" class="w-full px-3 py-2 bg-gray-50 border rounded-xl focus:outline-none"></div>
+                <div><label class="block text-[10px] font-bold uppercase text-gray-500 mb-1">Pass Token *</label><input type="password" id="auth-password" class="w-full px-3 py-2 bg-gray-50 border rounded-xl focus:outline-none"></div>
+            </div>
+            <div id="auth-error" class="hidden text-[10px] text-red-600 font-bold bg-red-50 p-2 rounded-lg text-center">❌ Access Denied.</div>
+            <div class="flex gap-2 text-xs font-bold">
+                <button onclick="closeAdminModal()" class="w-1/2 bg-gray-100 text-gray-600 py-2 rounded-xl">Cancel</button>
+                <button onclick="processAdminLogin()" class="w-1/2 bg-brand text-white py-2 rounded-xl">Authorize</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= JAVA ENGINE MATRIX ================= -->
+    <script>
+        const LIMITS = { maxPublic: 30, maxHCTFree: 10 };
+        let db = JSON.parse(localStorage.getItem('ZCAA_DB_V3_FINAL')) || [];
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(`${pageId}-page`).classList.remove('hidden');
+            if(pageId === 'admin') renderAdminTable();
+            updateDashboardCounters();
+        }
+
+        function openAdminModal() {
+            document.getElementById('auth-error').classList.add('hidden');
+            document.getElementById('auth-modal').classList.remove('hidden');
+        }
+        function closeAdminModal() { document.getElementById('auth-modal').classList.add('hidden'); }
+
+        function processAdminLogin() {
+            const user = document.getElementById('auth-username').value.trim();
+            const pass = document.getElementById('auth-password').value.trim();
+            if (user === "amna mohammed" && pass === "Whitegoat511") {
+                closeAdminModal(); showPage('admin');
+            } else {
+                document.getElementById('auth-error').classList.remove('hidden');
+            }
+        }
+        function logoutAdmin() { showPage('registration'); }
+
+        // فحص نوع الحساب لمعرفة هل هو طالب HCT مؤهل للمقاعد الـ 10 الأولى المجانية أم لا
+        function evaluatePricing() {
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            const priceText = document.getElementById('summary-price');
+            const titleText = document.getElementById('statement-title');
+            
+            const isHCTEmail = email.startsWith('h00');
+            const currentHCTFreeCount = db.filter(r => r.bracket === 'HCT Sponsored (Free)').length;
+
+            // إذا كان طالب HCT وهناك مقاعد مجانية متبقية (أقل من 10)
+            if (isHCTEmail && currentHCTFreeCount < LIMITS.maxHCTFree) {
+                priceText.innerText = "AED 0";
+                titleText.innerText = "HCT Sponsored Pass Allocation";
+                return true; 
+            } else if (isHCTEmail && currentHCTFreeCount >= LIMITS.maxHCTFree) {
+                priceText.innerText = "AED 3,000";
+                titleText.innerText = "HCT Standard Admission (Free Seats Full)";
+                return false;
+            } else {
+                priceText.innerText = "AED 3,000";
+                titleText.innerText = "Corporate Standard Admission";
+                return false;
+            }
+        }
+
+        function handleRegistration(e) {
+            e.preventDefault();
+            const isEligibleHCTFree = evaluatePricing();
+
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const gender = document.querySelector('input[name="gender"]:checked').value;
+
+            const regId = 'ZCAA-' + Math.floor(100000 + Math.random() * 900000);
+
+            // إعداد السجل بناءً على حالته (مجاني فوري أو انتظار دفع)
+            const record = {
+                id: regId, firstName, lastName, email, phone, gender,
+                bracket: isEligibleHCTFree ? 'HCT Sponsored (Free)' : (email.toLowerCase().startsWith('h00') ? 'HCT Standard' : 'Corporate Standard'),
+                paymentStatus: isEligibleHCTFree ? 'Exempt (Free)' : 'Pending Payment',
+                timestamp: new Date().toLocaleString()
+            };
+
+            db.push(record);
+            localStorage.setItem('ZCAA_DB_V3_FINAL', JSON.stringify(db));
+
+            // ملء واجهة النجاح للمستخدم
+            document.getElementById('conf-name').innerText = `${record.firstName} ${record.lastName}`;
+            document.getElementById('conf-id').innerText = record.id;
+            document.getElementById('conf-email').innerText = record.email;
+            document.getElementById('conf-status').innerText = record.bracket;
+            document.getElementById('conf-pay-state').innerText = record.paymentStatus;
+
+            if (isEligibleHCTFree) {
+                // طالب HCT مجاني: يحصل على تأكيد فوري وإرسال الإيميل مباشرة
+                document.getElementById('conf-title').innerText = "Registration Confirmed!";
+                document.getElementById('conf-description').innerText = "An official confirmation email has been sent to you automatically.";
+                document.getElementById('conf-icon').className = "w-14 h-14 bg-emerald-50 text-brand rounded-full flex items-center justify-center mx-auto text-xl";
+                
+                sendConfirmationEmail(record);
+            } else {
+                // مشترك يتطلب الدفع: يظهر له إشعار بانتظار تواصل فريق العمل ولا يرسل إيميل حتى يتم التأكيد من الأدمن
+                document.getElementById('conf-title').innerText = "Registration Submitted!";
+                document.getElementById('conf-description').innerText = "Our team will contact you using the provided details to complete the AED 3,000 payment process.";
+                document.getElementById('conf-icon').className = "w-14 h-14 bg-amber-50 text-amber-500 rounded-full flex items-center justify-center mx-auto text-xl";
+            }
+
+            document.getElementById('regForm').reset();
+            showPage('confirmation');
+        }
+
+        // إرسال الإيميل التلقائي عبر EmailJS (يستدعى فوراً للـ HCT المجاني، أو يدوياً من الأدمن بعد تأكيد الدفع)
+        function sendConfirmationEmail(record) {
+            const templateParams = {
+                to_email: record.email,
+                user_name: record.firstName + " " + record.lastName,
+                registration_id: record.id,
+                bracket_type: record.bracket,
+                workshop_info: "Capacity Building Workshop | 10:00 AM - 3:00 PM | Jumeirah Saadiyat, Abu Dhabi"
+            };
+
+            emailjs.send('service_kxv6sey', 'template_i5a5e54', templateParams)
+                .then(function(response) {
+                   console.log('SUCCESS! Automated Confirmation Email Sent.', response.status, response.text);
+                }, function(error) {
+                   console.log('EmailJS Error Details.', error);
+                });
+        }
+
+        // وظيفة تأكيد الدفع اليدوية من قبل فريق العمل (أمنة محمد) في لوحة الإشراف
+        function confirmPaymentFromAdmin(id) {
+            const target = db.find(r => r.id === id);
+            if (target) {
+                if (confirm(`Confirm payment of AED 3,000 for ${target.firstName} ${target.lastName} and send the automated receipt email?`)) {
+                    target.paymentStatus = 'Paid';
+                    localStorage.setItem('ZCAA_DB_V3_FINAL', JSON.stringify(db));
+                    
+                    // إرسال الإيميل التلقائي فوراً بعد تأكيد الدفع رسمياً
+                    sendConfirmationEmail(target);
+                    
+                    alert("Payment status updated to PAID. Confirmation email sent successfully!");
+                    renderAdminTable();
+                    updateDashboardCounters();
+                }
+            }
+        }
+
+        function updateDashboardCounters() {
+            const hctFreeCount = db.filter(r => r.bracket === 'HCT Sponsored (Free)').length;
+            const paidCorporateCount = db.filter(r => r.paymentStatus === 'Paid' && r.bracket === 'Corporate Standard').length;
+            
+            document.getElementById('widget-public').innerText = Math.max(0, LIMITS.maxPublic - paidCorporateCount);
+            document.getElementById('widget-hct').innerText = Math.max(0, LIMITS.maxHCTFree - hctFreeCount);
+
+            if (document.getElementById('admin-tot-reg')) {
+                document.getElementById('admin-tot-reg').innerText = db.length;
+                document.getElementById('admin-paid-count').innerText = db.filter(r => r.paymentStatus === 'Paid' || r.paymentStatus === 'Exempt (Free)').length;
+                document.getElementById('admin-pending-count').innerText = db.filter(r => r.paymentStatus === 'Pending Payment').length;
+                document.getElementById('admin-hct-used').innerText = hctFreeCount;
+            }
+        }
+
+        function renderAdminTable() {
+            const tbody = document.getElementById('adminTableBody');
+            tbody.innerHTML = '';
+            
+            const query = document.getElementById('adminSearch') ? document.getElementById('adminSearch').value.toLowerCase().trim() : '';
+            
+            db.forEach(row => {
+                if (query && !row.firstName.toLowerCase().includes(query) && !row.lastName.toLowerCase().includes(query) && !row.email.toLowerCase().includes(query) && !row.id.toLowerCase().includes(query)) {
+                    return;
+                }
+                
+                // زر التفعيل يظهر فقط للحالات التي لم تدفع بعد وغير معفاة
+                let actionButton = '';
+                if (row.paymentStatus === 'Pending Payment') {
+                    actionButton = `
+                        <button onclick="confirmPaymentFromAdmin('${row.id}')" class="bg-emerald-50 text-brand border border-emerald-200 px-2.5 py-1 rounded-lg text-[11px] font-bold hover:bg-emerald-100 transition mr-2">
+                            <i class="fa-solid fa-money-bill-check mr-1"></i> Confirm & Email
+                        </button>
+                    `;
+                }
+
+                // تحديد لون الحالة التوضيحي داخل لوحة الإشراف
+                let statusBadgeColor = 'bg-gray-100 text-gray-700';
+                if (row.paymentStatus === 'Paid') statusBadgeColor = 'bg-emerald-100 text-emerald-800 font-bold';
+                if (row.paymentStatus === 'Pending Payment') statusBadgeColor = 'bg-amber-100 text-amber-800 font-bold';
+                if (row.paymentStatus === 'Exempt (Free)') statusBadgeColor = 'bg-purple-100 text-purple-800 font-bold';
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="px-5 py-3 font-mono text-brand">${row.id}</td>
+                    <td class="px-5 py-3 font-bold">${row.firstName} ${row.lastName}</td>
+                    <td class="px-5 py-3">${row.email}</td>
+                    <td class="px-5 py-3 font-mono">${row.phone}</td>
+                    <td class="px-5 py-3">${row.bracket}</td>
+                    <td class="px-5 py-3"><span class="px-2.5 py-1 rounded-full text-[10px] ${statusBadgeColor}">${row.paymentStatus}</span></td>
+                    <td class="px-5 py-3 text-center flex items-center justify-center h-full">
+                        ${actionButton}
+                        <button onclick="deleteUser('${row.id}')" class="text-red-600 hover:text-red-800 px-2 py-1"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function deleteUser(id) {
+            if(confirm("Are you sure you want to completely delete this registry entry?")) { 
+                db = db.filter(r => r.id !== id); 
+                localStorage.setItem('ZCAA_DB_V3_FINAL', JSON.stringify(db)); 
+                renderAdminTable(); 
+                updateDashboardCounters(); 
+            }
+        }
+
+        function exportToExcel() {
+            const ws = XLSX.utils.json_to_sheet(db); 
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "Registry"); 
+            XLSX.writeFile(wb, "ZCAA_Workshop_Registry.xlsx");
+        }
+
+        // تشغيل العدادات عند التحميل الأول للموقع
+        window.addEventListener('DOMContentLoaded', () => {
+            updateDashboardCounters();
+        });
+    </script>
+</body>
+</html>
